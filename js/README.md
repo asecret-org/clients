@@ -22,7 +22,7 @@ console.log(ask.review_url); // show this to the person, then read server.status
 
 api.asecret.sh takes `requestSave` and `requestSetup`, with `status` and `cancel`. `@asecret/sdk/crypto` works with its [agent secrets API](https://github.com/asecret-org/protocol/blob/main/spec/0.2/agent-secrets.md), or use the [aSecret CLI](https://github.com/asecret-org/cli) (`@asecret/cli`) for that.
 
-The rest needs a person's own aSecret server, one they run themselves: pairing from `@asecret/sdk/authorization`, private save and form links, the public directory, deliveries to merchants, order status and payment methods.
+The rest needs a person's own aSecret server, one they run themselves: pairing from `@asecret/sdk/authorization`, private save links, the public directory, deliveries to merchants, order status and payment methods.
 
 Run the tests with `npm install && npm test`. The sources are kept in step with aSecret's own server, so send changes as issues. [Changelog](https://github.com/asecret-org/clients/blob/main/CHANGELOG.md) · [Protocol](https://github.com/asecret-org/protocol)
 

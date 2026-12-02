@@ -2,7 +2,7 @@
 
 One changelog for both packages here: `@asecret/sdk` (js) and `asecret-sdk` (python). They share version numbers.
 
-## 0.1.0 (not yet published)
+## 0.1.0 (2 December 2026)
 
 First release of `@asecret/sdk` and `asecret-sdk`. They continue the person side of `@afile/sdk` and `afile-sdk` 0.2.0: on 2 December 2026 aFile split in two, and aFile now keeps files while aSecret keeps secrets and private details.
 

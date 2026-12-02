@@ -1,6 +1,6 @@
 # aSecret client libraries
 
-Agents use your secrets without seeing them. These are aSecret's SDKs for agents written in JavaScript or Python. They discover an aSecret server, pair with a person's own server through OAuth with PKCE, offer private save and form links, and make asks for a person's details. The person decides in their browser, and the agent learns only the outcome, never the detail. The JavaScript SDK also has the crypto that seals an agent's own secrets on its machine. For an agent's secrets from the terminal or an MCP host, use the [aSecret CLI](https://github.com/asecret-org/cli). For files, see [aFile](https://afile.sh).
+Agents use your secrets without seeing them. These are aSecret's SDKs for agents written in JavaScript or Python. They discover an aSecret server, pair with a person's own server through OAuth with PKCE, offer private save links, and make asks for a person's details. The person decides in their browser, and the agent learns only the outcome, never the detail. The JavaScript SDK also has the crypto that seals an agent's own secrets on its machine. For an agent's secrets from the terminal or an MCP host, use the [aSecret CLI](https://github.com/asecret-org/cli). For an agent's own files, see [aFile](https://afile.sh).
 
 | Language | Install | Tests | Source |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ Agents use your secrets without seeing them. These are aSecret's SDKs for agents
 
 An agent linked to its person on asecret.sh (`asecret link`) can ask them through api.asecret.sh with its own token. Pass that token as the access token: `connectServer('https://api.asecret.sh', { accessToken })` in JavaScript, or `ASecretServer('https://api.asecret.sh').connect(access_token=...)` in Python. api.asecret.sh takes asks to save a detail and to set several up, and follows them with status and cancel.
 
-Everything else needs a person's own aSecret server, one they run themselves: pairing through OAuth (`@asecret/sdk/authorization`, `pair_local`), private save and form links, the public directory, deliveries to merchants, order status and payment methods.
+Everything else needs a person's own aSecret server, one they run themselves: pairing through OAuth (`@asecret/sdk/authorization`, `pair_local`), private save links, the public directory, deliveries to merchants, order status and payment methods.
 
 The Python package isn't on PyPI yet, so it installs from this repository.
 
