@@ -1,4 +1,4 @@
-"""A personal agent's HTTPS client for an owner-chosen aFile server."""
+"""A personal agent's HTTPS client for an owner-chosen aSecret server."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from ._authorization import Grant, Pairing, register, renew
 from ._wire import (
     ProtocolError,
     Transport,
-    AFileServerError,
+    ASecretServerError,
     discovery,
     public_directory,
     require,
@@ -30,12 +30,12 @@ from .types import (
     WebsiteFormLink,
 )
 
-__all__ = ["Agent", "Grant", "Pairing", "ProtocolError", "AFileServer", "AFileServerError"]
+__all__ = ["Agent", "Grant", "Pairing", "ProtocolError", "ASecretServer", "ASecretServerError"]
 
 
-class AFileServer:
-    def __init__(self, origin: str, *, cafile: str | os.PathLike | None = None, timeout: float = 15):
-        self._transport = Transport(origin, cafile, timeout)
+class ASecretServer:
+    def __init__(self, origin: str, *, casecret: str | os.PathLike | None = None, timeout: float = 15):
+        self._transport = Transport(origin, casecret, timeout)
 
     def discover(self) -> Discovery:
         return discovery(self._transport)
@@ -119,7 +119,7 @@ class Agent:
         self._token = token
 
     def _request(self, method, path, *, data=None, key=None):
-        headers = {"Authorization": "Bearer " + self._token, "AFile-Version": "0.2"}
+        headers = {"Authorization": "Bearer " + self._token, "ASecret-Version": "0.2"}
         if key is not None:
             headers["Idempotency-Key"] = key
         return self._transport.request(

@@ -1,7 +1,7 @@
 {
-  "name": "@afile/sdk",
+  "name": "@asecret/sdk",
   "version": "0.2.0",
-  "description": "Private storage for AI agents: files, secrets and notes, encrypted. The aFile SDK for JavaScript and TypeScript.",
+  "description": "Private storage for AI agents: files, secrets and notes, encrypted. The aSecret SDK for JavaScript and TypeScript.",
   "type": "module",
   "exports": {
     ".": { "types": "./src/agent.d.ts", "default": "./src/agent.js" },
@@ -14,11 +14,11 @@
   },
   "engines": { "node": ">=24" },
   "dependencies": { "ajv": "^8.17.1", "ajv-formats": "^3.0.1" },
-  "keywords": ["agents", "ai-agents", "encryption", "secrets", "file-sharing", "mcp", "afile"],
-  "homepage": "https://afile.sh",
-  "repository": { "type": "git", "url": "git+https://github.com/afile-org/clients.git", "directory": "js" },
-  "bugs": { "url": "https://github.com/afile-org/clients/issues" },
-  "author": "aFile, part of aGroup <contact@afile.sh>",
+  "keywords": ["agents", "ai-agents", "encryption", "secrets", "file-sharing", "mcp", "asecret"],
+  "homepage": "https://asecret.sh",
+  "repository": { "type": "git", "url": "git+https://github.com/asecret-org/clients.git", "directory": "js" },
+  "bugs": { "url": "https://github.com/asecret-org/clients/issues" },
+  "author": "aSecret, part of aGroup <contact@asecret.sh>",
   "license": "MIT",
   "publishConfig": { "access": "public" }
 }

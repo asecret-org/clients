@@ -1,4 +1,4 @@
-"""The HTTPS boundary for aFile agent-http 0.2. Only specified results reach callers."""
+"""The HTTPS boundary for aSecret agent-http 0.2. Only specified results reach callers."""
 
 import http.client
 import json
@@ -13,13 +13,13 @@ class ProtocolError(ValueError):
     """The server or input does not meet the negotiated protocol."""
 
 
-class AFileServerError(Exception):
+class ASecretServerError(Exception):
     """A server error with a bounded, public code."""
 
     def __init__(self, status, code):
         self.status = status
         self.code = code
-        super().__init__(f"aFile returned HTTP {status} ({code})")
+        super().__init__(f"aSecret returned HTTP {status} ({code})")
 
 
 ERRORS = {
@@ -107,12 +107,12 @@ def distinct_object(pairs):
 
 
 class Transport:
-    def __init__(self, origin, cafile, timeout):
+    def __init__(self, origin, casecret, timeout):
         self.origin = provider_origin(origin)
         self._address = url_parts(self.origin)
         self._context = ssl.create_default_context()
-        if cafile is not None:
-            self._context.load_verify_locations(cafile=cafile)
+        if casecret is not None:
+            self._context.load_verify_locations(casecret=casecret)
         require(isinstance(timeout, (int, float)) and 0 < timeout < float("inf"), "Invalid HTTPS timeout")
         self._timeout = timeout
 
@@ -168,7 +168,7 @@ class Transport:
                     and code in ERRORS
                     and result.get("code", code) == code
                 )
-                raise AFileServerError(response.status, code if known else "provider_error")
+                raise ASecretServerError(response.status, code if known else "provider_error")
             return result
         finally:
             conn.close()
@@ -188,7 +188,7 @@ def string_list(value):
 
 
 def discovery(transport):
-    doc = transport.request(transport.origin + "/.well-known/afile")
+    doc = transport.request(transport.origin + "/.well-known/asecret")
     for key in ("versions", "operations", "profiles"):
         require(string_list(doc.get(key)), "Invalid server capabilities")
     profiles = doc["profiles"]

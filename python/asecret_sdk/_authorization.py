@@ -76,7 +76,7 @@ def register(transport, name, redirect_uri, persistent):
         "token_endpoint_auth_method": "none",
         "grant_types": ["authorization_code", "refresh_token"] if ongoing else ["authorization_code"],
         "response_types": ["code"],
-        "scope": "afile.request offline_access" if ongoing else "afile.request",
+        "scope": "asecret.request offline_access" if ongoing else "asecret.request",
     }
     answer = transport.request(endpoint, method="POST", data=params)
     require(
@@ -113,7 +113,7 @@ class Pairing:
         params = {
             "client_id": client_id,
             "response_type": "code",
-            "scope": "afile.request",
+            "scope": "asecret.request",
             "redirect_uri": redirect_uri,
             "state": self._state,
             "code_challenge_method": "S256",
@@ -127,7 +127,7 @@ class Pairing:
             and isinstance(scopes, list)
             and "offline_access" in scopes
         ):
-            params["scope"] = "afile.request offline_access"
+            params["scope"] = "asecret.request offline_access"
         parts = urlsplit(authorization)
         fixed = [
             (k, v)

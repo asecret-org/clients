@@ -1,4 +1,4 @@
-"""Build the pure-Python SDK from this folder alone, with no package index. Adapted from aFile's python/build_backend.py."""
+"""Build the pure-Python SDK from this folder alone, with no package index. Adapted from aSecret's python/build_backend.py."""
 
 import base64
 import csv
@@ -19,19 +19,19 @@ PROJECT = Path(__file__).resolve().parent
 def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     version = tomllib.loads((PROJECT / "pyproject.toml").read_text("utf-8"))["project"]["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-        raise ValueError("Expected a numeric aFile release version")
-    dist = f"afile_sdk-{version}.dist-info"
-    name = f"afile_sdk-{version}-py3-none-any.whl"
+        raise ValueError("Expected a numeric aSecret release version")
+    dist = f"asecret_sdk-{version}.dist-info"
+    name = f"asecret_sdk-{version}-py3-none-any.whl"
     files = {}
     for module in ("__init__.py", "_wire.py", "_authorization.py", "_loopback.py", "types.py", "py.typed"):
-        files["afile_sdk/" + module] = (PROJECT / "afile_sdk" / module).read_bytes()
+        files["asecret_sdk/" + module] = (PROJECT / "asecret_sdk" / module).read_bytes()
     meta = (
-        "Metadata-Version: 2.4\nName: afile-sdk\nVersion: "
+        "Metadata-Version: 2.4\nName: asecret-sdk\nVersion: "
         + version
-        + "\nSummary: Private storage for AI agents: connect a Python agent to aFile"
-        "\nAuthor-email: \"aFile, part of aGroup\" <contact@afile.sh>"
-        "\nProject-URL: Homepage, https://afile.sh"
-        "\nProject-URL: Source, https://github.com/afile-org/clients"
+        + "\nSummary: Private storage for AI agents: connect a Python agent to aSecret"
+        "\nAuthor-email: \"aSecret, part of aGroup\" <contact@asecret.sh>"
+        "\nProject-URL: Homepage, https://asecret.sh"
+        "\nProject-URL: Source, https://github.com/asecret-org/clients"
         "\nRequires-Python: >=3.10\nLicense-Expression: MIT"
         "\nLicense-File: LICENSE\nDescription-Content-Type: text/markdown\n\n"
         + (PROJECT / "README.md").read_text("utf-8")
@@ -39,7 +39,7 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     files[dist + "/METADATA"] = meta.encode()
     files[dist + "/licenses/LICENSE"] = (PROJECT / "LICENSE").read_bytes()
     files[dist + "/WHEEL"] = (
-        b"Wheel-Version: 1.0\nGenerator: aFile\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
+        b"Wheel-Version: 1.0\nGenerator: aSecret\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
     )
     record = io.StringIO(newline="")
     rows = csv.writer(record, lineterminator="\n")

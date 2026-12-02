@@ -27,24 +27,24 @@ const serve = (routes) => async (url) => {
 };
 
 test('discover reads a 0.2 server and refuses one that only speaks 0.1', async () => {
-  const found = await discover(origin, { fetcher: serve({ '/.well-known/afile': [200, discovery] }) });
+  const found = await discover(origin, { fetcher: serve({ '/.well-known/asecret': [200, discovery] }) });
   assert.equal(found.api_base, origin + '/v1');
   assert.equal(found.server_info_url, origin + '/about');
   await assert.rejects(
-    discover(origin, { fetcher: serve({ '/.well-known/afile': [200, { ...discovery, versions: ['0.1'] }] }) }),
+    discover(origin, { fetcher: serve({ '/.well-known/asecret': [200, { ...discovery, versions: ['0.1'] }] }) }),
     /0\.2/,
   );
   await assert.rejects(discover('https://server.example/path'), /origin/);
 });
 
 test('a save link comes only for a type the server offers', async () => {
-  const fetcher = serve({ '/.well-known/afile': [200, discovery] });
+  const fetcher = serve({ '/.well-known/asecret': [200, discovery] });
   assert.equal(await privateSaveLink(origin, 'postal_address', { fetcher }), origin + '/save/postal_address');
   await assert.rejects(privateSaveLink(origin, 'email', { fetcher }));
 });
 
 test('connectServer needs a token, and server errors carry their code', async () => {
-  const fetcher = serve({ '/.well-known/afile': [200, discovery], '/v1/requests/abc': [401, { error: 'invalid_token' }] });
+  const fetcher = serve({ '/.well-known/asecret': [200, discovery], '/v1/requests/abc': [401, { error: 'invalid_token' }] });
   await assert.rejects(connectServer(origin, { fetcher }), /token/);
   const server = await connectServer(origin, { accessToken: 't', fetcher });
   await assert.rejects(server.status('abc'), (error) => error instanceof ServerError && error.code === 'invalid_token');

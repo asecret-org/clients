@@ -1,4 +1,4 @@
-"""Public data returned to an agent that implements aFile draft 0.2."""
+"""Public data returned to an agent that implements aSecret draft 0.2."""
 
 from typing import Literal, TypedDict
 

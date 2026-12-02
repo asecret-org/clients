@@ -4,16 +4,16 @@ build-backend = "build_backend"
 backend-path = ["."]
 
 [project]
-name = "afile-sdk"
+name = "asecret-sdk"
 version = "0.2.0"
-description = "Private storage for AI agents: connect a Python agent to aFile"
+description = "Private storage for AI agents: connect a Python agent to aSecret"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 readme = "README.md"
-authors = [{ name = "aFile, part of aGroup", email = "contact@afile.sh" }]
+authors = [{ name = "aSecret, part of aGroup", email = "contact@asecret.sh" }]
 
 [project.urls]
-Homepage = "https://afile.sh"
-Source = "https://github.com/afile-org/clients"
-Changelog = "https://github.com/afile-org/clients/blob/main/CHANGELOG.md"
+Homepage = "https://asecret.sh"
+Source = "https://github.com/asecret-org/clients"
+Changelog = "https://github.com/asecret-org/clients/blob/main/CHANGELOG.md"

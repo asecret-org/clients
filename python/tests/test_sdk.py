@@ -13,21 +13,21 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-# In aFile the SDK is in python/ and the wire files in spec/0.2/. In afile-org/clients this file is
+# In aSecret the SDK is in python/ and the wire files in spec/0.2/. In asecret-org/clients this file is
 # python/tests/test_sdk.py, beside copies of fixtures.json and messages.schema.json.
 SPEC = ROOT / "spec/0.2" if (ROOT / "spec/0.2").is_dir() else HERE
 if "--source" in sys.argv:
     sys.argv.remove("--source")
-    sys.path.insert(0, str(ROOT / "python" if (ROOT / "python/afile_sdk").is_dir() else ROOT))
-from afile_sdk import ProtocolError, AFileServer, AFileServerError
-from afile_sdk._authorization import grant_from
-from afile_sdk._wire import DETAILS, STATES, public_directory, resource
+    sys.path.insert(0, str(ROOT / "python" if (ROOT / "python/asecret_sdk").is_dir() else ROOT))
+from asecret_sdk import ProtocolError, ASecretServer, ASecretServerError
+from asecret_sdk._authorization import grant_from
+from asecret_sdk._wire import DETAILS, STATES, public_directory, resource
 
 
 class WireTests(unittest.TestCase):
     def setUp(self):
         self.origin = "https://server.example"
-        self.server = AFileServer(self.origin)
+        self.server = ASecretServer(self.origin)
         self.transport = self.server._transport
 
     def test_pairing_accepts_only_the_matching_owner_return(self):
@@ -38,7 +38,7 @@ class WireTests(unittest.TestCase):
         def present(url):
             params = parse_qs(urlsplit(url).query)
             callback = urlsplit(params["redirect_uri"][0])
-            self.assertEqual(params["scope"], ["afile.request"])
+            self.assertEqual(params["scope"], ["asecret.request"])
             self.assertEqual(params["code_challenge_method"], ["S256"])
             state = params["state"][0]
             for query, host, path, expected in [
@@ -133,7 +133,7 @@ class WireTests(unittest.TestCase):
         )
         with self.assertRaises(ProtocolError):
             self.server.connect(access_token="fixture-token")
-        self.transport.request.assert_called_once_with(self.origin + "/.well-known/afile")
+        self.transport.request.assert_called_once_with(self.origin + "/.well-known/asecret")
         for url in (
             "https://@server.example/form",
             "https://server.example/form#",
@@ -178,8 +178,8 @@ class WireTests(unittest.TestCase):
             (200, "text/html", b"private provider HTML", ProtocolError),
             (200, "application/json", b'{"test":1,"test":2}', ProtocolError),
             (200, "application/json", b" " * 65537, ProtocolError),
-            (400, "application/json", b'{"error":"a private message"}', AFileServerError),
-            (401, "application/json", b'{"error":"invalid_token"}', AFileServerError),
+            (400, "application/json", b'{"error":"a private message"}', ASecretServerError),
+            (401, "application/json", b'{"error":"invalid_token"}', ASecretServerError),
         ]:
             headers = Message()
             headers["Content-Type"] = content
@@ -187,7 +187,7 @@ class WireTests(unittest.TestCase):
             response = Mock(status=status, headers=headers, read=BytesIO(body).read)
             with (
                 self.subTest(status=status, content=content),
-                patch("afile_sdk._wire.http.client.HTTPSConnection") as connect,
+                patch("asecret_sdk._wire.http.client.HTTPSConnection") as connect,
             ):
                 connect.return_value.getresponse.return_value = response
                 with self.assertRaises(error) as caught:
@@ -196,7 +196,7 @@ class WireTests(unittest.TestCase):
                     )
                 connect.assert_called_once()
                 self.assertNotIn("private", str(caught.exception))
-                if error is AFileServerError:
+                if error is ASecretServerError:
                     self.assertEqual(
                         caught.exception.code, "invalid_token" if status == 401 else "provider_error"
                     )

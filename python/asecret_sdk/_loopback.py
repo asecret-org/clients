@@ -16,7 +16,7 @@ class _IPv6Server(ThreadingHTTPServer):
     address_family = socket.AF_INET6
 
 
-def pair_local(afile_server, *, present, name, client_id, redirect_uri, persistent, timeout):
+def pair_local(asecret_server, *, present, name, client_id, redirect_uri, persistent, timeout):
     require(callable(present), "Supply a function that presents the pairing URL to the owner")
     require(type(timeout) in (int, float) and math.isfinite(timeout) and timeout > 0,
             "Choose a positive pairing timeout")
@@ -72,7 +72,7 @@ def pair_local(afile_server, *, present, name, client_id, redirect_uri, persiste
                     returned = target
                     received.set()
             if accepted:
-                self.respond(200, "aFile received your decision. Return to your agent.")
+                self.respond(200, "aSecret received your decision. Return to your agent.")
             else:
                 self.respond(409, "This connection is no longer accepting a decision.")
 
@@ -86,8 +86,8 @@ def pair_local(afile_server, *, present, name, client_id, redirect_uri, persiste
         callback = redirect_uri or ("http://" + authority + path)
         require(urlsplit(callback).netloc == authority, "Use the exact bound loopback address")
         if client_id is None:
-            client_id = afile_server.register_client(name, callback, persistent=persistent)
-        flow = afile_server.begin_connection(client_id, callback, persistent=persistent)
+            client_id = asecret_server.register_client(name, callback, persistent=persistent)
+        flow = asecret_server.begin_connection(client_id, callback, persistent=persistent)
         thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.1}, daemon=True)
         deadline = time.monotonic() + min(timeout, 300)
         thread.start()
