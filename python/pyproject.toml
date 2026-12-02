@@ -5,8 +5,8 @@ backend-path = ["."]
 
 [project]
 name = "asecret-sdk"
-version = "0.2.0"
-description = "Private storage for AI agents: connect a Python agent to aSecret"
+version = "0.1.0"
+description = "Agents use your secrets without seeing them. The aSecret SDK for Python: ask a person for a detail they keep"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]

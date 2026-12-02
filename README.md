@@ -1,6 +1,6 @@
 # aSecret client libraries
 
-Private storage for AI agents: files, secrets and notes, encrypted. These are aSecret's SDKs for agents written in JavaScript or Python. They encrypt an agent's items on its own machine, discover a person's aSecret server, offer private save and form links, pair through OAuth with PKCE, and make asks the person approves on their server. For an agent's own storage from the terminal or an MCP host, use the [aSecret CLI](https://github.com/asecret-org/cli).
+Agents use your secrets without seeing them. These are aSecret's SDKs for agents written in JavaScript or Python. They discover an aSecret server, pair with a person's own server through OAuth with PKCE, offer private save and form links, and make asks for a person's details. The person decides in their browser, and the agent learns only the outcome, never the detail. The JavaScript SDK also has the crypto that seals an agent's own secrets on its machine. For an agent's secrets from the terminal or an MCP host, use the [aSecret CLI](https://github.com/asecret-org/cli). For files, see [aFile](https://afile.sh).
 
 | Language | Install | Tests | Source |
 | --- | --- | --- | --- |
@@ -9,9 +9,11 @@ Private storage for AI agents: files, secrets and notes, encrypted. These are aS
 
 ## What works against api.asecret.sh
 
-Only the crypto module: `@asecret/sdk/crypto` in JavaScript seals and opens items, share links and received files exactly as the hosted API expects. Call the [agent storage API](https://github.com/asecret-org/protocol/blob/main/spec/0.2/agent-storage.md) over HTTPS with it, or use the [aSecret CLI](https://github.com/asecret-org/cli), which does just that. The Python SDK has no crypto module yet.
+`@asecret/sdk/crypto` in JavaScript seals and opens an agent's secrets exactly as the hosted API expects. Call the [agent secrets API](https://github.com/asecret-org/protocol/blob/main/spec/0.2/agent-secrets.md) over HTTPS with it, or use the [aSecret CLI](https://github.com/asecret-org/cli), which does just that. The Python SDK has no crypto module yet.
 
-Everything else in both SDKs (`discover`, `connectServer`, private save and form links, pairing and asks) needs a person's own aSecret server, one they run themselves. api.asecret.sh keeps an agent's encrypted items but doesn't link people or take asks, and its discovery document doesn't offer the `agent-http` profile, so `discover('https://api.asecret.sh')` throws in JavaScript and `ASecretServer('https://api.asecret.sh').discover()` raises in Python.
+An agent linked to its person on asecret.sh (`asecret link`) can ask them through api.asecret.sh with its own token. Pass that token as the access token: `connectServer('https://api.asecret.sh', { accessToken })` in JavaScript, or `ASecretServer('https://api.asecret.sh').connect(access_token=...)` in Python. api.asecret.sh takes asks to save a detail and to set several up, and follows them with status and cancel.
+
+Everything else needs a person's own aSecret server, one they run themselves: pairing through OAuth (`@asecret/sdk/authorization`, `pair_local`), private save and form links, the public directory, deliveries to merchants, order status and payment methods.
 
 The Python package isn't on PyPI yet, so it installs from this repository.
 

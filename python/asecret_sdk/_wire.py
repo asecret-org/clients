@@ -107,12 +107,12 @@ def distinct_object(pairs):
 
 
 class Transport:
-    def __init__(self, origin, casecret, timeout):
+    def __init__(self, origin, cafile, timeout):
         self.origin = provider_origin(origin)
         self._address = url_parts(self.origin)
         self._context = ssl.create_default_context()
-        if casecret is not None:
-            self._context.load_verify_locations(casecret=casecret)
+        if cafile is not None:
+            self._context.load_verify_locations(cafile=cafile)
         require(isinstance(timeout, (int, float)) and 0 < timeout < float("inf"), "Invalid HTTPS timeout")
         self._timeout = timeout
 

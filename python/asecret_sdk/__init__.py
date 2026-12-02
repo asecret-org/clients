@@ -34,8 +34,8 @@ __all__ = ["Agent", "Grant", "Pairing", "ProtocolError", "ASecretServer", "ASecr
 
 
 class ASecretServer:
-    def __init__(self, origin: str, *, casecret: str | os.PathLike | None = None, timeout: float = 15):
-        self._transport = Transport(origin, casecret, timeout)
+    def __init__(self, origin: str, *, cafile: str | os.PathLike | None = None, timeout: float = 15):
+        self._transport = Transport(origin, cafile, timeout)
 
     def discover(self) -> Discovery:
         return discovery(self._transport)
