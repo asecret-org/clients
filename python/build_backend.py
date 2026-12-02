@@ -17,7 +17,8 @@ PROJECT = Path(__file__).resolve().parent
 
 
 def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
-    version = tomllib.loads((PROJECT / "pyproject.toml").read_text("utf-8"))["project"]["version"]
+    project = tomllib.loads((PROJECT / "pyproject.toml").read_text("utf-8"))["project"]
+    version = project["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("Expected a numeric aSecret release version")
     dist = f"asecret_sdk-{version}.dist-info"
@@ -28,8 +29,9 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     meta = (
         "Metadata-Version: 2.4\nName: asecret-sdk\nVersion: "
         + version
-        + "\nSummary: Private storage for AI agents: connect a Python agent to aSecret"
-        "\nAuthor-email: \"aSecret, part of aGroup\" <contact@asecret.sh>"
+        + "\nSummary: "
+        + project["description"]
+        + "\nAuthor-email: \"aSecret, part of aGroup\" <contact@asecret.sh>"
         "\nProject-URL: Homepage, https://asecret.sh"
         "\nProject-URL: Source, https://github.com/asecret-org/clients"
         "\nRequires-Python: >=3.10\nLicense-Expression: MIT"
